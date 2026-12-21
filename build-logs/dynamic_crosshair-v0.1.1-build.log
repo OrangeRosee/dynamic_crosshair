@@ -1,0 +1,115 @@
+Build log: dynamic_crosshair v0.1.1
+Source: https://github.com/OrangeRosee/dynamic_crosshair/tree/v0.1.1 (commit 096864ad50c6711d0b23b35bc008feeda5e4242f), downloaded from GitHub into an empty folder
+Started: 2026-12-21 10:42:28 UTC, local Windows PC
+
+$ rustc -vV
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-pc-windows-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+$ cargo -V
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+$ horizon-mod.toml [native]
+id = "dynamic_crosshair"
+version = "0.1.1"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+$ .horizon/sdk/build
+c666da0ce8ba97d5542e9d321d40f9df10455e29
+
+$ cargo check --offline   (empty target folder)
+    Blocking waiting for file lock on package cache
+     Locking 8 packages to highest Rust 1.99.1 compatible versions
+      Adding bitflags v2.13.2
+      Adding errno v0.3.14
+      Adding horizon-simd v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-simd)
+      Adding linux-raw-sys v0.12.1
+      Adding lz4_flex v0.14.2
+      Adding rustix v1.1.6
+      Adding windows-link v0.2.1
+      Adding windows-sys v0.61.2
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling zerocopy v0.8.60
+   Compiling proc-macro2 v1.0.107
+   Compiling cfg-if v1.0.5
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling getrandom v0.2.17
+   Compiling siphasher v1.0.4
+   Compiling rand_core v0.6.4
+   Compiling phf_shared v0.11.3
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling libm v0.2.16
+   Compiling serde v1.0.229
+   Compiling syn v3.0.6
+   Compiling serde_json v1.0.151
+    Checking phf v0.11.3
+    Checking itoa v1.0.18
+    Checking memchr v2.8.3
+    Checking lz4_flex v0.14.2
+    Checking horizon-simd v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-simd)
+   Compiling syn v2.0.119
+   Compiling horizon-mod-vocab v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-mod-vocab)
+   Compiling serde_derive v1.0.229
+   Compiling bytemuck_derive v1.12.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+    Checking log v0.4.34
+   Compiling horizon-mod-api v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-mod-api)
+    Checking bytemuck v1.25.2
+    Checking glam v0.30.10
+   Compiling phf_generator v0.11.3
+   Compiling phf_codegen v0.11.3
+   Compiling unicode_names2_generator v2.0.0
+   Compiling unicode_names2 v2.0.0
+   Compiling horizon-mod-api-macros v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-mod-api-macros)
+    Checking horizon-core v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-core)
+    Checking horizon-mod-runtime v0.1.0 (C:\hzproof\dynamic_crosshair\.horizon\sdk\api\crates\horizon-mod-runtime)
+    Checking mod-dynamic_crosshair v0.1.1 (C:\hzproof\dynamic_crosshair)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 57.81s
+exit code 0
+
+$ cargo horizon-mod build   (packs the .hmod and compiles the native library against the prebuilt SDK)
+SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in .\.horizon/sdk
+Built .\target/horizon-mod\dynamic_crosshair.hmod
+Built native library .\target/horizon-mod/native\c666da0ce8ba\mod_dynamic_crosshair.dll
+Build log: .\target/horizon-mod/native\c666da0ce8ba\build.log
+EXIT=0
+mod_dynamic_crosshair.dll: 386156 bytes, SHA-256 423bbef9c7e0a1961a396feb5dd9ebd939597f248240a30c53414b96955676ce
+compiler output (build.log): 0 bytes
+
+$ cargo horizon-mod check dynamic_crosshair.hmod
+dynamic_crosshair 0.1.1 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)
+  32363 bytes, SHA-256 bdfdfb676b4b31a414b2c6f78aec6ca46e2df925d94472db9f5648fcbe9f86b8, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+EXIT=0
+
+Finished: 2026-12-21 10:43:58 UTC
+
+The released package does not carry the Cargo.lock that the source tag has. Same folder, built again without that one file:
+
+$ mv Cargo.lock ..
+$ cargo horizon-mod build
+SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in .\.horizon/sdk
+Built .\target/horizon-mod\dynamic_crosshair.hmod
+Built native library .\target/horizon-mod/native\c666da0ce8ba\mod_dynamic_crosshair.dll
+Build log: .\target/horizon-mod/native\c666da0ce8ba\build.log
+EXIT=0
+
+$ cargo horizon-mod check dynamic_crosshair.hmod
+dynamic_crosshair 0.1.1 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)
+  29636 bytes, SHA-256 bbfa55d234501e8d227cf623b7ffc4445b961d3363a9a495d848b3ea870a16ff, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+EXIT=0
+
+Finished: 2026-12-21 10:44:24 UTC
